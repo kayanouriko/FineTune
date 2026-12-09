@@ -7,6 +7,8 @@ struct GeneralTab: View {
     let onResetAll: () -> Void
 
     @State private var showResetConfirmation = false
+    @State private var language: AppLanguage = .current
+    @State private var showRelaunchAlert = false
 
     var body: some View {
         ScrollView {
@@ -30,6 +32,12 @@ struct GeneralTab: View {
         } message: {
             Text("This cannot be undone.")
         }
+        .alert("Relaunch to Apply Language?", isPresented: $showRelaunchAlert) {
+            Button("Relaunch Now") { AppRelauncher.relaunch() }
+            Button("Later", role: .cancel) {}
+        } message: {
+            Text("FineTune must relaunch before the new language takes effect.")
+        }
     }
 
     // MARK: - General
@@ -51,6 +59,24 @@ struct GeneralTab: View {
                 description: "Match macOS, or lock to Light or Dark"
             ) {
                 ThemeTilePicker(selection: $settings.appSettings.appearance)
+            }
+            SettingsRowDivider()
+            SettingsRow(
+                "Language",
+                description: "Language used by FineTune"
+            ) {
+                Picker("", selection: $language) {
+                    ForEach(AppLanguage.allCases) { language in
+                        Text(language.displayName).tag(language)
+                    }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .fixedSize()
+                .onChange(of: language) { _, newValue in
+                    newValue.apply()
+                    showRelaunchAlert = true
+                }
             }
             SettingsRowDivider()
             SettingsRow(

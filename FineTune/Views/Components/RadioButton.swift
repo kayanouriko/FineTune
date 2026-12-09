@@ -24,8 +24,12 @@ struct RadioButton: View {
         .onHover { hovering in
             isHovered = hovering
         }
-        .help(isSelected ? "Default device" : "Set as default")
+        .help(helpLabel)
         .animation(DesignTokens.Animation.hover, value: isHovered)
+    }
+
+    private var helpLabel: LocalizedStringKey {
+        isSelected ? "Default device" : "Set as default"
     }
 
     private var buttonColor: Color {

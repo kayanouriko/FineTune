@@ -1,5 +1,6 @@
 // FineTune/Shortcuts/ShortcutAction.swift
 import Foundation
+import SwiftUI
 
 /// Actions that can be bound to a user-recordable global keyboard shortcut.
 ///
@@ -12,7 +13,7 @@ enum ShortcutAction: String, CaseIterable, Codable, Sendable {
     case targetAppVolumeDown = "frontmostAppVolumeDown"
     case targetAppMuteToggle = "frontmostAppMuteToggle"
 
-    var displayName: String {
+    var displayName: LocalizedStringKey {
         switch self {
         case .togglePopup: "Toggle FineTune Popup"
         case .targetAppVolumeUp: "App Volume Up"

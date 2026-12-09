@@ -60,7 +60,7 @@ struct DeviceInspectorInfoGrid: View {
     }
 
     @ViewBuilder
-    private func labelCell(_ text: String) -> some View {
+    private func labelCell(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(DesignTokens.Typography.pickerText)
             .foregroundStyle(DesignTokens.Colors.textSecondary)
@@ -106,7 +106,7 @@ private struct SampleRatePickerValue: View {
         .overlay(pickerBorder)
         .onHover { isHovered = $0 }
         .animation(DesignTokens.Animation.hover, value: isHovered)
-        .accessibilityLabel("Sample rate: \(currentDisplay). Activate to change.")
+        .accessibilityLabel(String(localized: "Sample rate: \(currentDisplay). Activate to change."))
     }
 
     private var pickerLabel: some View {
@@ -144,6 +144,14 @@ private struct DeviceIDValueCell: View {
 
     @State private var copied = false
 
+    private var copyHelp: LocalizedStringKey {
+        copied ? "Copied" : "Copy device ID"
+    }
+
+    private var copyAccessibilityLabel: LocalizedStringKey {
+        copied ? "Device ID copied" : "Copy device ID"
+    }
+
     var body: some View {
         HStack(spacing: DesignTokens.Spacing.xs) {
             Text(uid)
@@ -166,8 +174,8 @@ private struct DeviceIDValueCell: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help(copied ? "Copied" : "Copy device ID")
-            .accessibilityLabel(copied ? "Device ID copied" : "Copy device ID")
+            .help(copyHelp)
+            .accessibilityLabel(copyAccessibilityLabel)
         }
         .accessibilityElement(children: .contain)
     }

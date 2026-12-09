@@ -90,7 +90,7 @@ struct DeviceDetailSheet: View {
                 Capsule()
                     .fill(DesignTokens.Colors.glassFillStrong)
             )
-            .accessibilityLabel("Auto-detected volume control: \(Self.tierDisplayName(autoDetectedTier))")
+            .accessibilityLabel(String(localized: "Auto-detected volume control: \(Self.tierDisplayName(autoDetectedTier))"))
     }
 
     // MARK: - Separator
@@ -177,9 +177,9 @@ struct DeviceDetailSheet: View {
 
     static func tierDisplayName(_ tier: VolumeControlTier) -> String {
         switch tier {
-        case .hardware: return "Hardware"
-        case .ddc: return "DDC"
-        case .software: return "Software"
+        case .hardware: return String(localized: "Hardware")
+        case .ddc: return String(localized: "DDC")
+        case .software: return String(localized: "Software")
         }
     }
 

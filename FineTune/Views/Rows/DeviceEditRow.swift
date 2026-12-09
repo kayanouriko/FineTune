@@ -91,7 +91,7 @@ struct DeviceEditRow<ExpandedContent: View>: View {
             .contentShape(Rectangle())
             .onTapGesture { onToggleExpand() }
             .accessibilityAddTraits(.isButton)
-            .accessibilityLabel(isExpanded ? "Collapse device details" : "Expand device details")
+            .accessibilityLabel(expandAccessibilityLabel)
 
             hideToggleButton
 
@@ -163,11 +163,8 @@ struct DeviceEditRow<ExpandedContent: View>: View {
         }
         .buttonStyle(.plain)
         .disabled(isDefault)
-        .help(isDefault
-            ? "Cannot hide the default device"
-            : (isHidden ? "Show in main view" : "Hide from main view")
-        )
-        .accessibilityLabel(isHidden ? "Show in main view" : "Hide from main view")
+        .help(visibilityHelp)
+        .accessibilityLabel(visibilityAccessibilityLabel)
     }
 
     private var infoButton: some View {
@@ -194,10 +191,33 @@ struct DeviceEditRow<ExpandedContent: View>: View {
         }
         .buttonStyle(.plain)
         .onHover { isInfoButtonHovered = $0 }
-        .help(isExpanded ? "Close device inspector" : "Device inspector")
-        .accessibilityLabel(isExpanded ? "Close device inspector" : "Open device inspector")
+        .help(inspectorHelp)
+        .accessibilityLabel(inspectorAccessibilityLabel)
         .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isExpanded)
         .animation(DesignTokens.Animation.hover, value: isInfoButtonHovered)
+    }
+
+    private var expandAccessibilityLabel: LocalizedStringKey {
+        isExpanded ? "Collapse device details" : "Expand device details"
+    }
+
+    private var visibilityHelp: LocalizedStringKey {
+        if isDefault {
+            return "Cannot hide the default device"
+        }
+        return isHidden ? "Show in main view" : "Hide from main view"
+    }
+
+    private var visibilityAccessibilityLabel: LocalizedStringKey {
+        isHidden ? "Show in main view" : "Hide from main view"
+    }
+
+    private var inspectorHelp: LocalizedStringKey {
+        isExpanded ? "Close device inspector" : "Device inspector"
+    }
+
+    private var inspectorAccessibilityLabel: LocalizedStringKey {
+        isExpanded ? "Close device inspector" : "Open device inspector"
     }
 }
 

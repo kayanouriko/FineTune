@@ -55,6 +55,10 @@ struct AppRowControls: View {
     /// that display as "0%" but fail exact Double equality.
     private var showMutedIcon: Bool { isMuted || displayedPercentage == 0 }
 
+    private var eqHelp: LocalizedStringKey {
+        isEQExpanded ? "Close Equalizer" : "Equalizer"
+    }
+
     private var eqButtonColor: Color {
         if isEQExpanded {
             return DesignTokens.Colors.interactiveActive
@@ -152,9 +156,9 @@ struct AppRowControls: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isEQExpanded ? "Close Equalizer" : "Equalizer")
+            .accessibilityLabel(eqHelp)
             .onHover { isEQButtonHovered = $0 }
-            .help(isEQExpanded ? "Close Equalizer" : "Equalizer")
+            .help(eqHelp)
             .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isEQExpanded)
             .animation(DesignTokens.Animation.hover, value: isEQButtonHovered)
         }

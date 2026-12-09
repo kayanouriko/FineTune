@@ -48,7 +48,7 @@ struct AppEditRow: View {
                 }
                 .buttonStyle(.plain)
                 .onHover { isPinHovered = $0 }
-                .help(isPinned ? "Unpin app" : "Pin app")
+                .help(pinHelp)
                 .animation(DesignTokens.Animation.quick, value: isPinHovered)
             }
 
@@ -69,11 +69,19 @@ struct AppEditRow: View {
             }
             .buttonStyle(.plain)
             .onHover { isEyeHovered = $0 }
-            .help(isIgnored ? "Stop ignoring" : "Ignore app")
+            .help(visibilityHelp)
             .animation(DesignTokens.Animation.quick, value: isEyeHovered)
         }
         .frame(height: DesignTokens.Dimensions.rowContentHeight)
         .hoverableRow()
+    }
+
+    private var pinHelp: LocalizedStringKey {
+        isPinned ? "Unpin app" : "Pin app"
+    }
+
+    private var visibilityHelp: LocalizedStringKey {
+        isIgnored ? "Stop ignoring" : "Ignore app"
     }
 
     private var pinColor: Color {

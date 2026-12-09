@@ -28,7 +28,7 @@ private struct HUDStyleOption: View {
     let isSelected: Bool
     let onSelect: () -> Void
 
-    private var label: String {
+    private var label: LocalizedStringKey {
         switch style {
         case .tahoe: return "Tahoe"
         case .classic: return "Classic"

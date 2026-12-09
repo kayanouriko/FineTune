@@ -77,8 +77,12 @@ struct AutoEQPicker: View {
         }
         .buttonStyle(.plain)
         .onHover { isButtonHovered = $0 }
-        .help(isExpanded ? "Close AutoEQ" : "AutoEQ correction")
+        .help(triggerHelp)
         .animation(DesignTokens.Animation.hover, value: isButtonHovered)
+    }
+
+    private var triggerHelp: LocalizedStringKey {
+        isExpanded ? "Close AutoEQ" : "AutoEQ correction"
     }
 
     // MARK: - Popover Content

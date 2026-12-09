@@ -151,7 +151,7 @@ final class BluetoothDeviceMonitor {
 
             if result != kIOReturnSuccess {
                 logger.error("\(device.name): openConnection failed (IOReturn \(result))")
-                finishConnecting(mac: mac, error: "Couldn't connect")
+                finishConnecting(mac: mac, error: String(localized: "Couldn't connect"))
                 return
             }
 
