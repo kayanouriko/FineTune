@@ -29,5 +29,17 @@ struct AppSettingsCustomShortcutsTests {
         let decoded = try JSONDecoder().decode(AppSettings.self, from: json)
 
         #expect(decoded.customShortcuts.isEmpty)
+        #expect(decoded.outputDeviceShortcutTargetUID == nil)
+    }
+
+    @Test("round-trips the switch-output-device target")
+    func roundTripOutputDeviceTarget() throws {
+        var settings = AppSettings()
+        settings.outputDeviceShortcutTargetUID = "output-usb-speakers-uid"
+
+        let data = try JSONEncoder().encode(settings)
+        let decoded = try JSONDecoder().decode(AppSettings.self, from: data)
+
+        #expect(decoded.outputDeviceShortcutTargetUID == "output-usb-speakers-uid")
     }
 }

@@ -180,6 +180,15 @@ final class HUDWindowController: MediaKeyHUDPresenting {
         )
     }
 
+    /// Confirmation shown after the switch-output-device global shortcut fires.
+    func showOutputDeviceShortcutHUD(deviceName: String?, status: OutputDeviceShortcutStatus) {
+        presentPerApp(
+            icon: nil,
+            title: deviceName?.nilIfEmpty ?? String(localized: "Output Device"),
+            content: .outputDevice(status: status)
+        )
+    }
+
     /// Hotkey-triggered per-app HUDs bypass the fullscreen guard because the user explicitly invoked them.
     private func presentPerApp(icon: NSImage?, title: String, content: PerAppHUDContent) {
         showCallCount += 1
@@ -369,6 +378,8 @@ final class HUDWindowController: MediaKeyHUDPresenting {
             description = isMuted ? String(localized: "\(title), muted") : String(localized: "\(title), unmuted")
         case .notControlled:
             description = String(localized: "\(title), not controlled by FineTune")
+        case .outputDevice(let status):
+            description = "\(title), \(status.localizedText)"
         }
         NSAccessibility.post(
             element: panel,
@@ -439,6 +450,7 @@ private enum PerAppHUDContent {
     case volume(sliderFraction: Double)
     case mute(isMuted: Bool)
     case notControlled
+    case outputDevice(status: OutputDeviceShortcutStatus)
 }
 
 private struct PerAppHUD: View {
@@ -462,7 +474,7 @@ private struct PerAppHUD: View {
         switch content {
         case .volume(let sliderFraction): return max(0, min(1, sliderFraction))
         case .mute(let isMuted): return isMuted ? 0 : 1
-        case .notControlled: return 0
+        case .notControlled, .outputDevice: return 0
         }
     }
 
@@ -474,7 +486,7 @@ private struct PerAppHUD: View {
         switch content {
         case .mute(let isMuted): return isMuted
         case .volume: return displayedPercent == 0
-        case .notControlled: return false
+        case .notControlled, .outputDevice: return false
         }
     }
 
@@ -499,6 +511,8 @@ private struct PerAppHUD: View {
             return isMuted ? String(localized: "\(title), muted") : String(localized: "\(title), unmuted")
         case .notControlled:
             return String(localized: "\(title), not controlled by FineTune")
+        case .outputDevice(let status):
+            return "\(title), \(status.localizedText)"
         }
     }
 
@@ -539,10 +553,17 @@ private struct PerAppHUD: View {
                 .interpolation(.high)
                 .frame(width: Self.iconSize, height: Self.iconSize)
         } else {
-            Image(systemName: "app.dashed")
+            Image(systemName: fallbackSymbol)
                 .font(.system(size: 20, weight: .regular))
                 .foregroundStyle(DesignTokens.Colors.textSecondary)
                 .frame(width: Self.iconSize, height: Self.iconSize)
+        }
+    }
+
+    private var fallbackSymbol: String {
+        switch content {
+        case .outputDevice: "speaker.wave.2.fill"
+        case .volume, .mute, .notControlled: "app.dashed"
         }
     }
 
@@ -588,6 +609,19 @@ private struct PerAppHUD: View {
                     .truncationMode(.tail)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+        case .outputDevice(let status):
+            HStack(spacing: 8) {
+                Image(systemName: status.symbolName)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(status.tint)
+                    .frame(width: 18, height: 18, alignment: .center)
+                Text(status.localizedText)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(DesignTokens.Colors.textSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 0)
+            }
         }
     }
 
@@ -604,6 +638,36 @@ private struct PerAppHUD: View {
             .frame(maxHeight: .infinity)
         }
         .frame(height: Self.barHeight + 8)
+    }
+}
+
+private extension OutputDeviceShortcutStatus {
+    var localizedText: String {
+        switch self {
+        case .switched: String(localized: "Switched")
+        case .alreadyActive: String(localized: "Already using this device")
+        case .notConnected: String(localized: "Output device not connected")
+        case .noSelection: String(localized: "No output device selected")
+        case .failed: String(localized: "Couldn't switch output device")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .switched: "checkmark.circle.fill"
+        case .alreadyActive: "info.circle.fill"
+        case .notConnected: "exclamationmark.triangle.fill"
+        case .noSelection: "questionmark.circle.fill"
+        case .failed: "xmark.circle.fill"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .switched: DesignTokens.Colors.hudTileActive
+        case .alreadyActive, .noSelection: DesignTokens.Colors.textSecondary
+        case .notConnected, .failed: DesignTokens.Colors.mutedIndicator
+        }
     }
 }
 

@@ -85,6 +85,11 @@ final class AudioEngine {
         deviceMonitor.inputDevices
     }
 
+    /// UID of the current macOS default output device, as observed by the volume monitor.
+    var defaultOutputDeviceUID: String? {
+        deviceVolumeMonitor.defaultDeviceUID
+    }
+
     /// Output devices sorted by user-defined priority order.
     /// Devices in the priority list appear in that order; new/unknown devices are appended alphabetically.
     var prioritySortedOutputDevices: [AudioDevice] {

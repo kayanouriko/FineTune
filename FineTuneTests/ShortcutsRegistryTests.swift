@@ -2,6 +2,7 @@
 import Testing
 import Foundation
 import AppKit
+import AudioToolbox
 import KeyboardShortcuts
 @testable import FineTune
 
@@ -170,6 +171,108 @@ struct ShortcutsRegistryTests {
         #expect(hud.failureCalls == 1)
     }
 
+    // MARK: - switch output device
+
+    @Test("dispatch(.switchOutputDevice) switches to the configured output device")
+    func dispatchSwitchOutputDeviceSuccess() {
+        let settings = makeIsolatedSettings()
+        let device = makeOutputDevice(uid: "output-usb", name: "USB Speakers")
+        var app = settings.appSettings
+        app.outputDeviceShortcutTargetUID = device.uid
+        settings.appSettings = app
+
+        let engine = RecordingAudioEngine(apps: [])
+        engine.outputDevices = [device]
+        engine.defaultOutputDeviceUID = "output-built-in"
+        let hud = RecordingHUDController()
+        let registry = makeRegistry(settings: settings, audioEngine: engine, hud: hud)
+
+        registry.dispatch(.switchOutputDevice)
+
+        #expect(engine.setDefaultOutputCalls == [device.id])
+        #expect(hud.outputDeviceStatusCalls == [
+            .init(deviceName: device.name, status: .switched)
+        ])
+    }
+
+    @Test("dispatch(.switchOutputDevice) does nothing when already on the target device")
+    func dispatchSwitchOutputDeviceAlreadyActive() {
+        let settings = makeIsolatedSettings()
+        let device = makeOutputDevice(uid: "output-usb", name: "USB Speakers")
+        var app = settings.appSettings
+        app.outputDeviceShortcutTargetUID = device.uid
+        settings.appSettings = app
+
+        let engine = RecordingAudioEngine(apps: [])
+        engine.outputDevices = [device]
+        engine.defaultOutputDeviceUID = device.uid
+        let hud = RecordingHUDController()
+        let registry = makeRegistry(settings: settings, audioEngine: engine, hud: hud)
+
+        registry.dispatch(.switchOutputDevice)
+
+        #expect(engine.setDefaultOutputCalls.isEmpty)
+        #expect(hud.outputDeviceStatusCalls == [
+            .init(deviceName: device.name, status: .alreadyActive)
+        ])
+    }
+
+    @Test("dispatch(.switchOutputDevice) prompts when no target is configured")
+    func dispatchSwitchOutputDeviceNoSelection() {
+        let engine = RecordingAudioEngine(apps: [])
+        let hud = RecordingHUDController()
+        let registry = makeRegistry(audioEngine: engine, hud: hud)
+
+        registry.dispatch(.switchOutputDevice)
+
+        #expect(engine.setDefaultOutputCalls.isEmpty)
+        #expect(hud.outputDeviceStatusCalls == [
+            .init(deviceName: nil, status: .noSelection)
+        ])
+    }
+
+    @Test("dispatch(.switchOutputDevice) prompts when the target device is not connected")
+    func dispatchSwitchOutputDeviceNotConnected() {
+        let settings = makeIsolatedSettings()
+        var app = settings.appSettings
+        app.outputDeviceShortcutTargetUID = "output-missing"
+        settings.appSettings = app
+
+        let engine = RecordingAudioEngine(apps: [])
+        let hud = RecordingHUDController()
+        let registry = makeRegistry(settings: settings, audioEngine: engine, hud: hud)
+
+        registry.dispatch(.switchOutputDevice)
+
+        #expect(engine.setDefaultOutputCalls.isEmpty)
+        #expect(hud.outputDeviceStatusCalls == [
+            .init(deviceName: nil, status: .notConnected)
+        ])
+    }
+
+    @Test("dispatch(.switchOutputDevice) reports a CoreAudio switch failure")
+    func dispatchSwitchOutputDeviceFailure() {
+        let settings = makeIsolatedSettings()
+        let device = makeOutputDevice(uid: "output-usb", name: "USB Speakers")
+        var app = settings.appSettings
+        app.outputDeviceShortcutTargetUID = device.uid
+        settings.appSettings = app
+
+        let engine = RecordingAudioEngine(apps: [])
+        engine.outputDevices = [device]
+        engine.defaultOutputDeviceUID = "output-built-in"
+        engine.setDefaultOutputSucceeds = false
+        let hud = RecordingHUDController()
+        let registry = makeRegistry(settings: settings, audioEngine: engine, hud: hud)
+
+        registry.dispatch(.switchOutputDevice)
+
+        #expect(engine.setDefaultOutputCalls == [device.id])
+        #expect(hud.outputDeviceStatusCalls == [
+            .init(deviceName: device.name, status: .failed)
+        ])
+    }
+
     // MARK: - name
 
     @Test("supportsRepeat is true only for volume up/down")
@@ -178,6 +281,7 @@ struct ShortcutsRegistryTests {
         #expect(ShortcutAction.targetAppVolumeDown.supportsRepeat == true)
         #expect(ShortcutAction.targetAppMuteToggle.supportsRepeat == false)
         #expect(ShortcutAction.togglePopup.supportsRepeat == false)
+        #expect(ShortcutAction.switchOutputDevice.supportsRepeat == false)
     }
 
     @Test("name(for: .togglePopup) is the stable persistence identifier")
@@ -187,6 +291,7 @@ struct ShortcutsRegistryTests {
         #expect(registry.name(for: .targetAppVolumeUp).rawValue == "frontmost-app-volume-up")
         #expect(registry.name(for: .targetAppVolumeDown).rawValue == "frontmost-app-volume-down")
         #expect(registry.name(for: .targetAppMuteToggle).rawValue == "frontmost-app-mute-toggle")
+        #expect(registry.name(for: .switchOutputDevice).rawValue == "switch-output-device")
     }
 
     // MARK: - start: load path
@@ -289,6 +394,10 @@ struct ShortcutsRegistryTests {
             bundleID: bundleID
         )
     }
+
+    private func makeOutputDevice(id: AudioDeviceID = 99, uid: String, name: String) -> AudioDevice {
+        AudioDevice(id: id, uid: uid, name: name, icon: nil, supportsAutoEQ: false)
+    }
 }
 
 // MARK: - Test doubles
@@ -309,11 +418,15 @@ final class StubTargetResolver: TargetAppResolving {
 @MainActor
 final class RecordingAudioEngine: AudioEngineDispatching {
     var apps: [AudioApp]
+    var outputDevices: [AudioDevice] = []
+    var defaultOutputDeviceUID: String?
     var audibleBundleIDs: Set<String> = []
     private var volume: Float
     private var muted: Bool
     var setVolumeCalls: [(app: AudioApp, volume: Float)] = []
     var toggleMuteCalls: [AudioApp] = []
+    var setDefaultOutputCalls: [AudioDeviceID] = []
+    var setDefaultOutputSucceeds = true
 
     init(apps: [AudioApp], initialVolume: Float = 0.5, initialMuted: Bool = false) {
         self.apps = apps
@@ -340,17 +453,34 @@ final class RecordingAudioEngine: AudioEngineDispatching {
     func isMuted(for app: AudioApp) -> Bool { muted }
     func isAudibleNow(bundleID: String) -> Bool { audibleBundleIDs.contains(bundleID) }
 
+    @discardableResult
+    func setDefaultOutputDevice(_ deviceID: AudioDeviceID) -> Bool {
+        setDefaultOutputCalls.append(deviceID)
+        guard setDefaultOutputSucceeds else { return false }
+        defaultOutputDeviceUID = outputDevices.first(where: { $0.id == deviceID })?.uid
+        return true
+    }
+
     var setMuteCalls: [(app: AudioApp, mute: Bool)] = []
 }
 
 @MainActor
 final class RecordingHUDController: PerAppHUDPresenting {
+    struct OutputDeviceHUDCall: Equatable {
+        let deviceName: String?
+        let status: OutputDeviceShortcutStatus
+    }
+
     var successCalls = 0
     var failureCalls = 0
+    var outputDeviceStatusCalls: [OutputDeviceHUDCall] = []
 
     func showPerAppVolumeHUD(app: AudioApp, sliderFraction: Double) { successCalls += 1 }
     func showPerAppMuteHUD(app: AudioApp, isMuted: Bool) { successCalls += 1 }
     func showPerAppNotControlledHUD(displayName: String?, bundleID: String?, icon: NSImage?) {
         failureCalls += 1
+    }
+    func showOutputDeviceShortcutHUD(deviceName: String?, status: OutputDeviceShortcutStatus) {
+        outputDeviceStatusCalls.append(.init(deviceName: deviceName, status: status))
     }
 }

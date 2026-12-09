@@ -49,6 +49,8 @@ nonisolated struct AppSettings: Codable, Equatable {
     // Keyed by ShortcutAction.rawValue. Values mirror what KeyboardShortcuts persists in
     // its UserDefaults; settings.json is the source of truth.
     var customShortcuts: [String: ShortcutCodable] = [:]
+    // Output device targeted by the switchOutputDevice shortcut.
+    var outputDeviceShortcutTargetUID: String? = nil
 
     // Appearance
     var appearance: AppearancePreference = .system  // Follow system appearance, or lock light/dark
@@ -76,6 +78,7 @@ nonisolated struct AppSettings: Codable, Equatable {
         mediaKeyControlEnabled = try c.decodeIfPresent(Bool.self, forKey: .mediaKeyControlEnabled) ?? true
         volumeHotkeyStep = try c.decodeIfPresent(VolumeHotkeyStep.self, forKey: .volumeHotkeyStep) ?? .normal
         customShortcuts = try c.decodeIfPresent([String: ShortcutCodable].self, forKey: .customShortcuts) ?? [:]
+        outputDeviceShortcutTargetUID = try c.decodeIfPresent(String.self, forKey: .outputDeviceShortcutTargetUID)
         appearance = try c.decodeIfPresent(AppearancePreference.self, forKey: .appearance) ?? .system
         popupSize = try c.decodeIfPresent(MenuBarPopupSize.self, forKey: .popupSize) ?? .comfortable
     }

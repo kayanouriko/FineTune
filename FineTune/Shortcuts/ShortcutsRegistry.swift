@@ -1,18 +1,32 @@
 // FineTune/Shortcuts/ShortcutsRegistry.swift
 import AppKit
+import AudioToolbox
 import Foundation
 import KeyboardShortcuts
 import os
 
+/// Outcome of a switch-output-device shortcut press, used to drive the HUD
+/// confirmation shown to the user.
+enum OutputDeviceShortcutStatus: Equatable, Sendable {
+    case switched
+    case alreadyActive
+    case notConnected
+    case noSelection
+    case failed
+}
+
 @MainActor
 protocol AudioEngineDispatching: AnyObject {
     var apps: [AudioApp] { get }
+    var outputDevices: [AudioDevice] { get }
+    var defaultOutputDeviceUID: String? { get }
     func setVolume(for app: AudioApp, to volume: Float)
     func setMute(for app: AudioApp, to muted: Bool)
     func toggleMute(for app: AudioApp)
     func currentVolume(for app: AudioApp) -> Float
     func isMuted(for app: AudioApp) -> Bool
     func isAudibleNow(bundleID: String) -> Bool
+    @discardableResult func setDefaultOutputDevice(_ deviceID: AudioDeviceID) -> Bool
 }
 
 @MainActor
@@ -20,6 +34,7 @@ protocol PerAppHUDPresenting: AnyObject {
     func showPerAppVolumeHUD(app: AudioApp, sliderFraction: Double)
     func showPerAppMuteHUD(app: AudioApp, isMuted: Bool)
     func showPerAppNotControlledHUD(displayName: String?, bundleID: String?, icon: NSImage?)
+    func showOutputDeviceShortcutHUD(deviceName: String?, status: OutputDeviceShortcutStatus)
 }
 
 /// Bridges `KeyboardShortcuts` (Carbon-backed global hotkey library, MIT) to
@@ -93,6 +108,36 @@ final class ShortcutsRegistry {
             adjustTargetVolume(direction: -1)
         case .targetAppMuteToggle:
             toggleTargetMute()
+        case .switchOutputDevice:
+            switchToSelectedOutputDevice()
+        }
+    }
+
+    // MARK: - Output device dispatch
+
+    private func switchToSelectedOutputDevice() {
+        guard let targetUID = settings.appSettings.outputDeviceShortcutTargetUID else {
+            hud.showOutputDeviceShortcutHUD(deviceName: nil, status: .noSelection)
+            return
+        }
+
+        guard let device = audioEngine.outputDevices.first(where: { $0.uid == targetUID }) else {
+            hud.showOutputDeviceShortcutHUD(deviceName: nil, status: .notConnected)
+            return
+        }
+
+        // Already on the requested device: don't touch CoreAudio, just tell the user.
+        if audioEngine.defaultOutputDeviceUID == targetUID {
+            hud.showOutputDeviceShortcutHUD(deviceName: device.name, status: .alreadyActive)
+            return
+        }
+
+        if audioEngine.setDefaultOutputDevice(device.id) {
+            Self.logger.info("Shortcut switched output device to \(device.name)")
+            hud.showOutputDeviceShortcutHUD(deviceName: device.name, status: .switched)
+        } else {
+            Self.logger.error("Shortcut failed to switch output device to \(device.name)")
+            hud.showOutputDeviceShortcutHUD(deviceName: device.name, status: .failed)
         }
     }
 
@@ -229,6 +274,7 @@ final class ShortcutsRegistry {
         case .targetAppVolumeUp: "frontmost-app-volume-up"
         case .targetAppVolumeDown: "frontmost-app-volume-down"
         case .targetAppMuteToggle: "frontmost-app-mute-toggle"
+        case .switchOutputDevice: "switch-output-device"
         }
     }
 }
