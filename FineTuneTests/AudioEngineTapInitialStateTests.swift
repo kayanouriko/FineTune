@@ -226,8 +226,8 @@ private func makeFixture(
             box.last = tap
             return tap
         },
-        editorInvalidator: editorInvalidator,
         isAlive: { _ in true },
+        editorInvalidator: editorInvalidator,
         startMonitorsAutomatically: false
     )
 
