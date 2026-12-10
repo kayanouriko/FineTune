@@ -54,6 +54,8 @@ final class AudioEngine {
     var pendingAliveWatcherCount: Int { aliveWatchers.count }
 
     private var appliedPIDs: Set<pid_t> = []
+    /// Apps whose tap was released by call passthrough; re-tapped even on hardware routes.
+    private var callPassthroughReleasedPIDs: Set<pid_t> = []
     private var appDeviceRouting: [pid_t: String] = [:]  // pid → deviceUID (always explicit)
     private var followsDefault: Set<pid_t> = []  // Apps that follow system default
     /// The last output default confirmed by FineTune (user change or programmatic switch).
@@ -463,6 +465,9 @@ final class AudioEngine {
     /// clients still wait for playback, and the UI still lists streaming apps.
     private var tapEligibleApps: [AudioApp] {
         processMonitor.activeApps.filter { app in
+            if callPassthroughReleasedPIDs.contains(app.id) {
+                return true
+            }
             if app.processObjectIDs.contains(where: { $0.readProcessIsRunning() }) {
                 return true
             }
@@ -610,6 +615,7 @@ final class AudioEngine {
             guard let tap = taps.removeValue(forKey: app.id) else { continue }
             tap.invalidate()
             appliedPIDs.remove(app.id)
+            callPassthroughReleasedPIDs.insert(app.id)
             logger.info("Call passthrough: released tap for \(app.name) while it captures input")
         }
     }
@@ -1861,6 +1867,9 @@ final class AudioEngine {
                 taps[app.id]?.isMuted = true
             }
         }
+
+        // Call passthrough: once a released app has a tap again, stop parking it.
+        callPassthroughReleasedPIDs.subtract(taps.keys)
     }
 
     private func ensureTapExists(for app: AudioApp, deviceUID: String) {
