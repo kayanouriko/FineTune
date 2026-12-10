@@ -1305,9 +1305,8 @@ final class ProcessTapController: ProcessTapControlling {
 
             _outputGateRawPhase = 0
             _outputGateProgress = 0
-            _outputGateSilentSamples = 0
+            _outputGateWasMuted = _isMuted
             _outputGateRampSamples = Float(deviceSampleRate) * 0.040
-            _outputGateSilenceHoldSamples = Int32(deviceSampleRate * 0.200)
         }
     }
 
