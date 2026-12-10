@@ -455,10 +455,7 @@ final class AudioEngine {
     /// that waste CPU on silent identity-processed audio (#245).
     var apps: [AudioApp] {
         processMonitor.activeApps
-            .filter { app in
-                app.processObjectIDs.isEmpty
-                    || app.processObjectIDs.contains { $0.readProcessIsRunning() }
-            }
+            .filter { $0.processObjectIDs.contains { $0.readProcessIsRunning() } }
     }
 
     /// Retain idle clients only where a single software-controlled output
@@ -609,7 +606,7 @@ final class AudioEngine {
     /// `appliedPIDs` lets `applyPersistedSettings()` re-provision it.
     private func releaseCallPassthroughTaps() {
         guard settingsManager.appSettings.callPassthroughEnabled else { return }
-        for app in apps where app.isRunningInput {
+        for app in processMonitor.activeApps where app.isRunningInput {
             guard let tap = taps.removeValue(forKey: app.id) else { continue }
             tap.invalidate()
             appliedPIDs.remove(app.id)
