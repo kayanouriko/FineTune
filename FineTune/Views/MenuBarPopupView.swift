@@ -543,7 +543,7 @@ struct MenuBarPopupView: View {
                 }
 
                 // Paired Bluetooth devices (output tab only)
-                if !showingInputDevices {
+                if !showingInputDevices, audioEngine.settingsManager.appSettings.showPairedBluetoothDevices {
                     if !isBluetoothOn {
                         Text("Turn on Bluetooth to connect devices")
                             .font(.caption)
@@ -671,12 +671,12 @@ struct MenuBarPopupView: View {
                     .id(PopupKeyboardNavModel.RowID.device(uid: device.uid))
                 }
 
-                if !isBluetoothOn {
+                if audioEngine.settingsManager.appSettings.showPairedBluetoothDevices, !isBluetoothOn {
                     Text("Turn on Bluetooth to connect devices")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.top, DesignTokens.Spacing.xs)
-                } else {
+                } else if audioEngine.settingsManager.appSettings.showPairedBluetoothDevices {
                     let connectedNames = Set(sortedDevices.map(\.name))
                     let filteredPaired = pairedDevices.filter { !connectedNames.contains($0.name) }
                     if !filteredPaired.isEmpty {
@@ -836,20 +836,6 @@ struct MenuBarPopupView: View {
 
     @ViewBuilder
     private func appsSection(scrollProxy: ScrollViewProxy) -> some View {
-        HStack {
-            SectionHeader(title: "Apps")
-                .padding(.leading, DesignTokens.Spacing.md)
-            Spacer()
-            let ignoredCount = audioEngine.settingsManager.getIgnoredAppInfo().count
-            if ignoredCount > 0 && !isEditingDevicePriority {
-                Text("\(ignoredCount) ignored")
-                    .font(DesignTokens.Typography.caption)
-                    .foregroundStyle(DesignTokens.Colors.textTertiary)
-            }
-        }
-        .padding(.top, DesignTokens.Spacing.xs)
-        .padding(.bottom, DesignTokens.Spacing.xs)
-
         if permission.status != .authorized {
             PermissionBannerView(permission: permission)
         } else if isEditingDevicePriority {

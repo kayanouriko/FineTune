@@ -4056,6 +4056,26 @@
           }
         }
       }
+    },
+    "Show Paired Devices": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示已配对设备"
+          }
+        }
+      }
+    },
+    "List connectable Bluetooth devices in the popup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在弹窗中列出可连接的蓝牙设备"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -98,6 +98,17 @@ struct AudioTab: View {
                 }
             }
 
+            SettingsRowDivider()
+            SettingsRow(
+                "Show Paired Devices",
+                description: "List connectable Bluetooth devices in the popup"
+            ) {
+                Toggle("", isOn: $settings.appSettings.showPairedBluetoothDevices)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+            }
+
             if let warning = audioEngine.bluetoothCallModeWarning {
                 Label(warning, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
