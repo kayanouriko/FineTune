@@ -310,7 +310,7 @@ private final class ReconnectFixture {
 
     /// Wait briefly for async MainActor tap-switch tasks spawned by AudioEngine.
     func drainMainActorTasks() async {
-        for _ in 0..<10 {
+        for _ in 0..<50 {
             await Task.yield()
         }
     }

@@ -131,7 +131,7 @@ struct UserEQPresetCRUDTests {
         defer { cleanupDir(dir) }
 
         let preset = manager.createUserPreset(name: "", settings: EQSettings())
-        #expect(preset.name == "Untitled")
+        #expect(preset.name == String(localized: "Untitled"))
 
         let presets = manager.getUserPresets()
         #expect(presets.count == 1)
@@ -413,7 +413,7 @@ struct UserEQPresetNameValidationTests {
         defer { cleanupDir(dir) }
 
         let preset = manager.createUserPreset(name: "   ", settings: EQSettings())
-        #expect(preset.name == "Untitled")
+        #expect(preset.name == String(localized: "Untitled"))
     }
 
     @Test("updateUserPreset trims whitespace on rename")
@@ -479,7 +479,7 @@ struct UserEQPresetNameValidationTests {
         let b = manager.createUserPreset(name: "", settings: EQSettings())
         let c = manager.createUserPreset(name: "   ", settings: EQSettings())
 
-        #expect(a.name == "Untitled")
+        #expect(a.name == String(localized: "Untitled"))
         #expect(b.name == "Untitled (2)")
         #expect(c.name == "Untitled (3)")
     }

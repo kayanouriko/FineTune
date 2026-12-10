@@ -14,10 +14,10 @@ struct AppSettingsKeepVolumeDuringCallsTests {
     }
 
     @Test("Settings saved by an older version decode with the setting off")
-    func missingKeyDecodesAsOn() throws {
+    func missingKeyDecodesAsOff() throws {
         let legacy = #"{"launchAtLogin":false,"defaultNewAppVolume":0.5}"#
         let decoded = try JSONDecoder().decode(AppSettings.self, from: Data(legacy.utf8))
-        #expect(decoded.keepVolumeDuringCalls == true)
+        #expect(decoded.keepVolumeDuringCalls == false)
         #expect(decoded.defaultNewAppVolume == 0.5)
     }
 

@@ -37,7 +37,7 @@ struct DeviceInspectorFormatterTests {
         var asbd = AudioStreamBasicDescription()
         asbd.mFormatID = kAudioFormatLinearPCM
         asbd.mBitsPerChannel = 24
-        #expect(DeviceInspectorInfo.formatPhysicalFormat(asbd) == "24-bit PCM")
+        #expect(DeviceInspectorInfo.formatPhysicalFormat(asbd) == String(localized: "24-bit PCM"))
     }
 
     @Test("formatPhysicalFormat returns nil for non-LPCM streams")
@@ -74,19 +74,19 @@ struct DeviceInspectorFormatterTests {
     @Test("formatHogModeOwner returns resolved name when provided")
     func hogWithName() {
         let result = DeviceInspectorInfo.formatHogModeOwner(1234, processName: "Audirvana")
-        #expect(result == "In exclusive use by Audirvana (PID 1234)")
+        #expect(result == String(localized: "In exclusive use by Audirvana (PID 1234)"))
     }
 
     @Test("formatHogModeOwner falls back to PID-only when name is nil")
     func hogWithoutName() {
         let result = DeviceInspectorInfo.formatHogModeOwner(5678, processName: nil)
-        #expect(result == "In exclusive use by PID 5678")
+        #expect(result == String(localized: "In exclusive use by PID 5678"))
     }
 
     @Test("formatHogModeOwner falls back to PID-only when name is empty")
     func hogWithEmptyName() {
         let result = DeviceInspectorInfo.formatHogModeOwner(5678, processName: "")
-        #expect(result == "In exclusive use by PID 5678")
+        #expect(result == String(localized: "In exclusive use by PID 5678"))
     }
 }
 
