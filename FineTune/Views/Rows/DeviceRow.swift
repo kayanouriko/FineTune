@@ -196,6 +196,7 @@ struct DeviceRow: View {
                 }
             } else {
                 deviceHeader
+                    .hoverableRow(isFocused: isFocused)
             }
         }
             .contentShape(Rectangle())
@@ -209,7 +210,6 @@ struct DeviceRow: View {
                     onSetDefault()
                 }
             }
-            .hoverableRow(isFocused: isFocused)
     }
 
     // MARK: - Device Header
