@@ -1027,10 +1027,7 @@ final class AudioEngine {
                 if let tap = taps[app.id] {
                     tap.volume = effectiveVolume(for: app.id, deviceUIDs: tap.currentDeviceUIDs)
                     if settingsManager.appSettings.loudnessCompensationEnabled {
-                        tap.updateLoudnessCompensation(
-                            volume: effectiveLoudnessVolume(for: tap),
-                            enabled: true
-                        )
+                        self.syncLoudnessCompensation(for: tap, enabled: true)
                     }
                 }
             }
