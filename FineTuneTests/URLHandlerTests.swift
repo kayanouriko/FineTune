@@ -46,4 +46,8 @@ private final class RecordingURLEngine: URLHandlerEngine {
     func setDevice(for app: AudioApp, deviceUID: String?) { Issue.record("Unexpected routing write") }
     func setMuteForInactive(identifier: String, to muted: Bool) { Issue.record("Unexpected mute write") }
     func getMuteForInactive(identifier: String) -> Bool { false }
+    func setGroupVolume(id: UUID, to volume: Float) { Issue.record("Unexpected group volume write") }
+    func setGroupMute(id: UUID, to muted: Bool) { Issue.record("Unexpected group mute write") }
+    func toggleGroupMute(id: UUID) { Issue.record("Unexpected group mute toggle") }
+    func setGroupDevice(id: UUID, deviceUID: String?) { Issue.record("Unexpected group routing write") }
 }

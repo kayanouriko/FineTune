@@ -30,6 +30,19 @@ final class PopupKeyboardNavModel {
         orderedRowIDs = next
     }
 
+    /// Convenience for call sites that pass unique display row IDs.
+    func syncOrder(
+        activeDevices: [AudioDevice],
+        appRowIDs: [String],
+        isEditingPriority: Bool
+    ) {
+        syncOrder(
+            activeDevices: activeDevices,
+            itemRowIDs: appRowIDs.map { .app(rowID: $0) },
+            isEditingPriority: isEditingPriority
+        )
+    }
+
     /// Convenience for tests and call sites that only have ungrouped app IDs.
     func syncOrder(
         activeDevices: [AudioDevice],
