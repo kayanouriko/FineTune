@@ -836,6 +836,20 @@ struct MenuBarPopupView: View {
 
     @ViewBuilder
     private func appsSection(scrollProxy: ScrollViewProxy) -> some View {
+        HStack {
+            SectionHeader(title: "Apps")
+                .padding(.leading, DesignTokens.Spacing.md)
+            Spacer()
+            let ignoredCount = audioEngine.settingsManager.getIgnoredAppInfo().count
+            if ignoredCount > 0 && !isEditingDevicePriority {
+                Text("\(ignoredCount) ignored")
+                    .font(DesignTokens.Typography.caption)
+                    .foregroundStyle(DesignTokens.Colors.textTertiary)
+            }
+        }
+        .padding(.top, DesignTokens.Spacing.xxs)
+        .padding(.bottom, DesignTokens.Spacing.xxs)
+
         if permission.status != .authorized {
             PermissionBannerView(permission: permission)
         } else if isEditingDevicePriority {
