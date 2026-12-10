@@ -227,6 +227,7 @@ private func makeFixture(
             return tap
         },
         editorInvalidator: editorInvalidator,
+        isAlive: { _ in true },
         startMonitorsAutomatically: false
     )
 
