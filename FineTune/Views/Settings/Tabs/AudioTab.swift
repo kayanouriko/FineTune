@@ -54,6 +54,9 @@ struct AudioTab: View {
         .onChange(of: settings.appSettings.callPassthroughEnabled) { _, _ in
             audioEngine.reconcileCallPassthrough()
         }
+        .onChange(of: settings.appSettings.keepVolumeDuringCalls) { _, newValue in
+            audioEngine.setCallDuckingProtectionEnabled(newValue)
+        }
     }
 
     // MARK: - Volume
@@ -86,6 +89,16 @@ struct AudioTab: View {
                 description: "Leave apps untouched while they use the microphone — fixes quiet call audio and echo"
             ) {
                 Toggle("", isOn: $settings.appSettings.callPassthroughEnabled)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .labelsHidden()
+            }
+            SettingsRowDivider()
+            SettingsRow(
+                "Keep Volume During Calls",
+                description: "Stop FaceTime and other calls from turning apps down"
+            ) {
+                Toggle("", isOn: $settings.appSettings.keepVolumeDuringCalls)
                     .toggleStyle(.switch)
                     .controlSize(.small)
                     .labelsHidden()
