@@ -2072,7 +2072,7 @@ final class AudioEngine {
                             ?? (wasFollowingDefault ? targetUID : nil)
                         self.stageDestinationDeviceAUState(on: tap, deviceUIDs: [targetUID])
                         try await tap.switchDevice(to: targetUID, preferredTapSourceDeviceUID: preferredSource, sourceDeviceDead: sourceDeviceDead)
-                        self.applyDestinationDeviceAUState(on: tap, deviceUIDs: [targetUID])
+                        self.applyDestinationDeviceAUState(to: tap, deviceUIDs: [targetUID])
                     }
                 } catch {
                     self.logger.error("Failed to switch \(app.name) to \(targetUID): \(error.localizedDescription)")
