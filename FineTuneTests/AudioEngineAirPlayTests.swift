@@ -129,7 +129,7 @@ private final class AirPlayTestVolumeMonitor: DeviceVolumeProviding {
     func setDefaultInputDevice(_ deviceID: AudioDeviceID) -> Bool { true }
     func setVolume(for deviceID: AudioDeviceID, to volume: Float) { volumes[deviceID] = volume }
     func setMute(for deviceID: AudioDeviceID, to muted: Bool) { muteStates[deviceID] = muted }
-    func outputVolumeBackend(for deviceID: AudioDeviceID) -> VolumeControlTier { .hardware }
+    func outputVolumeBackend(for deviceID: AudioDeviceID) -> VolumeControlTier { .software }
     func outputProcessingGain(for deviceID: AudioDeviceID) -> Float { 1.0 }
     func refreshOutputDeviceStates() { refreshCount += 1 }
     func applyTierOverrideChange(for deviceID: AudioDeviceID) {}
