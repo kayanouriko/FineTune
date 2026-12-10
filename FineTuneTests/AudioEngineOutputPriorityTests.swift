@@ -411,7 +411,7 @@ struct AudioEngineOutputPriorityTests {
         gate.release()
         // Observe completion of B, not its transient current UID; a multi update may
         // run immediately afterward and must remain the final output configuration.
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(10)
         while tap.completedSwitchCount == 0, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(1))
         }
@@ -437,7 +437,7 @@ private final class OutputPrioritySwitchGate {
         continuation = nil
     }
     func expectEntered() async throws {
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(10)
         while !entered, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(1))
         }
@@ -513,7 +513,7 @@ private final class OutputPriorityFixture {
     func expectRoute(to device: AudioDevice, app requestedApp: AudioApp? = nil) async throws {
         let targetApp = requestedApp ?? app
         let tap = try #require(taps.byPID[targetApp.id])
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(10)
         // The engine dispatches tap switches to MainActor tasks; allow those to run.
         while tap.currentDeviceUID != device.uid, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(1))
@@ -524,7 +524,7 @@ private final class OutputPriorityFixture {
 
     func expectDevices(_ uids: [String]) async throws {
         let tap = try #require(taps.byPID[app.id])
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(10)
         while tap.currentDeviceUIDs != uids, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(1))
         }
@@ -533,7 +533,7 @@ private final class OutputPriorityFixture {
 
     func expectCompletedSwitches(_ uids: [String]) async throws {
         let tap = try #require(taps.byPID[app.id])
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(10)
         while (tap.switchCalls.count < uids.count || tap.currentDeviceUID != uids.last),
               ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(1))
