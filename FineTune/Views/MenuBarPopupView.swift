@@ -367,7 +367,7 @@ struct MenuBarPopupView: View {
 
     @ViewBuilder
     private func mainContent(scrollProxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
             // Devices section (tabbed: Output / Input)
             devicesSection
 
@@ -557,7 +557,9 @@ struct MenuBarPopupView: View {
                         if !filteredPaired.isEmpty {
                             SectionHeader(title: "Paired")
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.top, DesignTokens.Spacing.xs)
+                                .padding(.leading, DesignTokens.Spacing.md)
+                                .padding(.top, DesignTokens.Spacing.sm)
+                                .padding(.bottom, DesignTokens.Spacing.xs)
 
                             ForEach(filteredPaired) { device in
                                 PairedDeviceRow(
@@ -680,7 +682,9 @@ struct MenuBarPopupView: View {
                     if !filteredPaired.isEmpty {
                         SectionHeader(title: "Paired")
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.top, DesignTokens.Spacing.xs)
+                            .padding(.leading, DesignTokens.Spacing.md)
+                            .padding(.top, DesignTokens.Spacing.sm)
+                            .padding(.bottom, DesignTokens.Spacing.xs)
 
                         ForEach(filteredPaired) { device in
                             PairedDeviceRow(
@@ -834,6 +838,7 @@ struct MenuBarPopupView: View {
     private func appsSection(scrollProxy: ScrollViewProxy) -> some View {
         HStack {
             SectionHeader(title: "Apps")
+                .padding(.leading, DesignTokens.Spacing.md)
             Spacer()
             let ignoredCount = audioEngine.settingsManager.getIgnoredAppInfo().count
             if ignoredCount > 0 && !isEditingDevicePriority {
@@ -842,7 +847,8 @@ struct MenuBarPopupView: View {
                     .foregroundStyle(DesignTokens.Colors.textTertiary)
             }
         }
-        .padding(.bottom, DesignTokens.Spacing.xs)
+        .padding(.top, DesignTokens.Spacing.xs)
+        .padding(.bottom, DesignTokens.Spacing.sm)
 
         if permission.status != .authorized {
             PermissionBannerView(permission: permission)
