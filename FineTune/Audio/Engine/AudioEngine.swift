@@ -455,7 +455,10 @@ final class AudioEngine {
     /// that waste CPU on silent identity-processed audio (#245).
     var apps: [AudioApp] {
         processMonitor.activeApps
-            .filter { $0.processObjectIDs.contains { $0.readProcessIsRunning() } }
+            .filter { app in
+                app.processObjectIDs.isEmpty
+                    || app.processObjectIDs.contains { $0.readProcessIsRunning() }
+            }
     }
 
     /// Retain idle clients only where a single software-controlled output
@@ -463,7 +466,8 @@ final class AudioEngine {
     /// clients still wait for playback, and the UI still lists streaming apps.
     private var tapEligibleApps: [AudioApp] {
         processMonitor.activeApps.filter { app in
-            if app.processObjectIDs.contains(where: { $0.readProcessIsRunning() }) {
+            if app.processObjectIDs.isEmpty
+                || app.processObjectIDs.contains(where: { $0.readProcessIsRunning() }) {
                 return true
             }
 

@@ -291,7 +291,7 @@ private final class ReconnectFixture {
         engine.applyPersistedSettings()
         // #506 now prewarms idle clients only on software outputs; these tests use
         // a hardware built-in route, so create Chrome's initial tap explicitly.
-        engine.setDevice(for: chrome, deviceUID: builtIn.uid)
+        engine.setDevice(for: chrome, deviceUID: nil)
     }
 
     private let tapStore: TapStore
