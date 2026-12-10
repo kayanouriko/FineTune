@@ -10,6 +10,9 @@ struct AudioTab: View {
     /// Memoized sorted output devices for the system-sounds picker.
     @State private var sortedOutputDevices: [AudioDevice] = []
 
+    /// Disclosure for the short Bluetooth-quality caveat.
+    @State private var showBluetoothHelp = false
+
     private var unifiedLoudnessToggleBinding: Binding<Bool> {
         Binding(
             get: {
@@ -63,29 +66,46 @@ struct AudioTab: View {
     private var bluetoothProtectionSection: some View {
         SettingsSection("Bluetooth Audio Quality") {
             SettingsRow(
-                "Headphones as output only",
-                description: "Pins the default input to the built-in microphone so Bluetooth stays on the high-quality A2DP link"
+                "High-Quality Bluetooth Output",
+                description: "Keeps Bluetooth on A2DP by using the built-in mic"
             ) {
-                Toggle("", isOn: Binding(
-                    get: { settings.appSettings.bluetoothInputProtection },
-                    set: { audioEngine.setBluetoothInputProtection($0) }
-                ))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
+                HStack(spacing: 10) {
+                    Button {
+                        showBluetoothHelp.toggle()
+                    } label: {
+                        Image(systemName: "info.circle")
+                            .font(.system(size: 12))
+                            .foregroundStyle(DesignTokens.Colors.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    .help("About Bluetooth audio quality")
+                    .popover(isPresented: $showBluetoothHelp, arrowEdge: .bottom) {
+                        Text("Call apps must also use the built-in mic. This guard never records audio and cannot stop an app from opening the Bluetooth mic, so it does not fully disable HFP/SCO. Turn it off to use FineTune's regular input-lock rules.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(12)
+                            .frame(width: 280)
+                    }
+
+                    Toggle("", isOn: Binding(
+                        get: { settings.appSettings.bluetoothInputProtection },
+                        set: { audioEngine.setBluetoothInputProtection($0) }
+                    ))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                }
             }
-            Text(audioEngine.bluetoothProtectionStatus)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+
             if let warning = audioEngine.bluetoothCallModeWarning {
-                Label(warning, systemImage: "exclamationmark.triangle")
+                Label(warning, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text("Call apps must also use the built-in mic. This guard never records audio and cannot stop an app from opening the Bluetooth mic, so it does not fully disable HFP/SCO. Turn it off to use FineTune's regular input-lock rules.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

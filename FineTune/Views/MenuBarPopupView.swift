@@ -126,12 +126,11 @@ struct MenuBarPopupView: View {
                 HStack(spacing: 0) {
                     deviceTabsHeader
                     Spacer(minLength: 0)
-                    OutputPriorityButton(isEnabled: Binding(
-                        get: { audioEngine.settingsManager.appSettings.outputDevicePriorityEnabled },
-                        set: { audioEngine.setOutputDevicePriorityEnabled($0) }
-                    ))
-                    editPriorityButton
-                    settingsButton
+                    HStack(spacing: 2) {
+                        editPriorityButton
+                        settingsButton
+                    }
+                    .padding(3)
                 }
             }
             .padding(.horizontal, DesignTokens.Spacing.xs)
@@ -300,13 +299,10 @@ struct MenuBarPopupView: View {
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.plain)
-        .font(.system(size: 12, weight: isEditingDevicePriority ? .bold : .regular))
+        .font(.system(size: 13, weight: isEditingDevicePriority ? .bold : .regular))
         .symbolRenderingMode(.hierarchical)
         .foregroundStyle(DesignTokens.Colors.interactiveDefault)
-        .frame(
-            minWidth: DesignTokens.Dimensions.minTouchTarget,
-            minHeight: DesignTokens.Dimensions.minTouchTarget
-        )
+        .frame(width: 26, height: 26)
         .contentShape(Rectangle())
         .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isEditingDevicePriority)
         .help(reorderButtonTitle)
@@ -324,14 +320,12 @@ struct MenuBarPopupView: View {
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.plain)
-        .font(.system(size: 12))
+        .font(.system(size: 13))
         .symbolRenderingMode(.hierarchical)
         .foregroundStyle(DesignTokens.Colors.interactiveDefault)
-        .frame(
-            minWidth: DesignTokens.Dimensions.minTouchTarget,
-            minHeight: DesignTokens.Dimensions.minTouchTarget
-        )
+        .frame(width: 26, height: 26)
         .contentShape(Rectangle())
+        .help("Settings")
     }
 
     /// Handles Escape key: closes EQ first, then dismisses the popup.

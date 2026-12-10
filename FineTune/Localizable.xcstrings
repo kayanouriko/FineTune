@@ -4026,6 +4026,36 @@
           }
         }
       }
+    },
+    "High-Quality Bluetooth Output": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持蓝牙高音质"
+          }
+        }
+      }
+    },
+    "Keeps Bluetooth on A2DP by using the built-in mic": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用内置麦克风，让蓝牙保持 A2DP 高音质"
+          }
+        }
+      }
+    },
+    "About Bluetooth audio quality": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于蓝牙音频质量"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
