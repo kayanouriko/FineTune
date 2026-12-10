@@ -1222,7 +1222,6 @@ struct MenuBarPopupView: View {
                 onEQToggle: {
                     toggleEQ(for: displayableApp.id, scrollProxy: scrollProxy)
                 },
-                isFocused: hasKeyboardEngaged && selectedRow == .app(rowID: displayableApp.id)
                 isFocused: hasKeyboardEngaged && selectedRow == .app(rowID: displayableApp.id),
                 auEffectChain: audioEngine.getAUEffectChain(for: app),
                 isAUChainBypassed: audioEngine.appAU[app.persistenceIdentifier]?.isBypassed ?? audioEngine.settingsManager.getAppAUBypassed(for: app.persistenceIdentifier),
