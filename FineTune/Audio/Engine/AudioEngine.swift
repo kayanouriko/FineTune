@@ -2814,8 +2814,10 @@ final class AudioEngine {
         // Set cooldown to prevent thrashing
         tapRecoveryCooldownUntil[pid] = Date().addingTimeInterval(20)
 
-        // Find the current AudioApp entry for this PID
-        guard let app = apps.first(where: { $0.id == pid }) else {
+        // Find the current AudioApp entry for this PID. Prefer the full monitor
+        // list so a tap can be recreated while the app transiently disappears
+        // from the streaming-only `apps` list during a device handoff.
+        guard let app = processMonitor.activeApps.first(where: { $0.id == pid }) else {
             logger.debug("No active app for PID \(pid), skipping tap recreation")
             appliedPIDs.remove(pid)
             return
