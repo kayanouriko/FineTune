@@ -848,7 +848,7 @@ struct MenuBarPopupView: View {
             }
         }
         .padding(.top, DesignTokens.Spacing.xs)
-        .padding(.bottom, DesignTokens.Spacing.sm)
+        .padding(.bottom, DesignTokens.Spacing.xs)
 
         if permission.status != .authorized {
             PermissionBannerView(permission: permission)
