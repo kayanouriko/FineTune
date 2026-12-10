@@ -367,14 +367,13 @@ struct MenuBarPopupView: View {
 
     @ViewBuilder
     private func mainContent(scrollProxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
             // Devices section (tabbed: Output / Input)
             devicesSection
 
-            Divider()
-                .padding(.vertical, DesignTokens.Spacing.xs)
-
-            // Apps section (active + pinned inactive + hidden in edit mode)
+            // Apps section (active + pinned inactive + hidden in edit mode).
+            // The "Apps" header already separates the sections; a divider plus
+            // its padding made this header much airier than the paired header.
             appsSection(scrollProxy: scrollProxy)
 
             Divider()
@@ -836,28 +835,33 @@ struct MenuBarPopupView: View {
 
     @ViewBuilder
     private func appsSection(scrollProxy: ScrollViewProxy) -> some View {
-        HStack {
-            SectionHeader(title: "Apps")
-                .padding(.leading, DesignTokens.Spacing.md)
-            Spacer()
-            let ignoredCount = audioEngine.settingsManager.getIgnoredAppInfo().count
-            if ignoredCount > 0 && !isEditingDevicePriority {
-                Text("\(ignoredCount) ignored")
-                    .font(DesignTokens.Typography.caption)
-                    .foregroundStyle(DesignTokens.Colors.textTertiary)
+        // Keep the header and its rows in one container. Otherwise the parent
+        // VStack applies its section spacing between the title and the rows,
+        // which makes the app header look much airier than the paired header.
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                SectionHeader(title: "Apps")
+                    .padding(.leading, DesignTokens.Spacing.md)
+                Spacer()
+                let ignoredCount = audioEngine.settingsManager.getIgnoredAppInfo().count
+                if ignoredCount > 0 && !isEditingDevicePriority {
+                    Text("\(ignoredCount) ignored")
+                        .font(DesignTokens.Typography.caption)
+                        .foregroundStyle(DesignTokens.Colors.textTertiary)
+                }
             }
-        }
-        .padding(.top, DesignTokens.Spacing.xxs)
-        .padding(.bottom, DesignTokens.Spacing.xxs)
+            .padding(.top, 0)
+            .padding(.bottom, DesignTokens.Spacing.xxs)
 
-        if permission.status != .authorized {
-            PermissionBannerView(permission: permission)
-        } else if isEditingDevicePriority {
-            appEditModeContent
-        } else if audioEngine.popupAppItems.isEmpty {
-            emptyStateView
-        } else {
-            appsContent(scrollProxy: scrollProxy)
+            if permission.status != .authorized {
+                PermissionBannerView(permission: permission)
+            } else if isEditingDevicePriority {
+                appEditModeContent
+            } else if audioEngine.popupAppItems.isEmpty {
+                emptyStateView
+            } else {
+                appsContent(scrollProxy: scrollProxy)
+            }
         }
     }
 

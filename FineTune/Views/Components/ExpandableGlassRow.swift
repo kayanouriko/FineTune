@@ -37,7 +37,6 @@ struct ExpandableGlassRow<Header: View, ExpandedContent: View>: View {
         .background {
             RoundedRectangle(cornerRadius: DesignTokens.Dimensions.rowRadius)
                 .fill(isHovered || isExpanded || isFocused ? DesignTokens.Colors.hoverSurface : Color.clear)
-                .padding(.horizontal, DesignTokens.Spacing.xs)
                 .padding(.vertical, 1)
                 .allowsHitTesting(false)
         }
