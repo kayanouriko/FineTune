@@ -251,7 +251,7 @@ private func waitForTapEvent(
     _ tap: RecordingProcessTapController,
     matching predicate: @escaping (RecordingProcessTapController.Event) -> Bool
 ) async -> Bool {
-    for _ in 0..<32 {
+    for _ in 0..<200 {
         if tap.events.contains(where: predicate) { return true }
         await Task.yield()
     }

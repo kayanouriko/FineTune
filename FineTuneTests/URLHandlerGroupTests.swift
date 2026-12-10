@@ -94,15 +94,17 @@ struct URLHandlerGroupTests {
     func setGroupVolumeByName() {
         let (handler, engine, groupID) = makeHarness()
         handler.handleURL(URL(string: "finetune://set-volumes?group=Voice&volume=40")!)
-        #expect(abs((engine.groupVolumes[groupID] ?? -1) - 0.4) < 0.001)
-        #expect(engine.settingsManager.appGroup(id: groupID)?.volume == 0.4)
+        let expected = VolumeMapping.sliderToGain(0.4)
+        #expect(abs((engine.groupVolumes[groupID] ?? -1) - expected) < 0.001)
+        #expect(engine.settingsManager.appGroup(id: groupID)?.volume == expected)
     }
 
     @Test("set-volumes matches group names case-insensitively")
     func setGroupVolumeCaseInsensitive() {
         let (handler, engine, groupID) = makeHarness()
         handler.handleURL(URL(string: "finetune://set-volumes?group=voice&volume=25")!)
-        #expect(abs((engine.groupVolumes[groupID] ?? -1) - 0.25) < 0.001)
+        let expected = VolumeMapping.sliderToGain(0.25)
+        #expect(abs((engine.groupVolumes[groupID] ?? -1) - expected) < 0.001)
     }
 
     @Test("toggle-mute toggles group mute")
@@ -121,7 +123,7 @@ struct URLHandlerGroupTests {
         handler.handleURL(URL(string: "finetune://set-volumes?group=Voice&volume=50")!)
         handler.handleURL(URL(string: "finetune://step-volume?group=Voice&direction=up")!)
         let volume = engine.groupVolumes[groupID] ?? 0
-        #expect(volume > 0.5)
+        #expect(volume > VolumeMapping.sliderToGain(0.5))
     }
 
     @Test("set-device default follows system for groups")

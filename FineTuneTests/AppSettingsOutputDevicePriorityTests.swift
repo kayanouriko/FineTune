@@ -5,12 +5,12 @@ import Testing
 @Suite("Output device priority preference")
 @MainActor
 struct AppSettingsOutputDevicePriorityTests {
-    @Test("New settings follow macOS output switching")
+    @Test("New settings keep FineTune priority routing on")
     func defaultsToFollowingMacOS() {
-        #expect(AppSettings().outputDevicePriorityEnabled == false)
+        #expect(AppSettings().outputDevicePriorityEnabled == true)
     }
 
-    @Test("Legacy settings keep saved routes and order without enabling output overrides")
+    @Test("Legacy settings keep saved routes and enable output priority")
     func legacySettingsFollowMacOS() throws {
         let json = """
         {
@@ -21,7 +21,7 @@ struct AppSettingsOutputDevicePriorityTests {
         """
         let settings = try JSONDecoder().decode(SettingsManager.Settings.self, from: Data(json.utf8))
 
-        #expect(settings.appSettings.outputDevicePriorityEnabled == false)
+        #expect(settings.appSettings.outputDevicePriorityEnabled == true)
         #expect(settings.appSettings.lockInputDevice == true)
         #expect(settings.outputDevicePriority == ["speakers", "airpods"])
         #expect(settings.appDeviceRouting["com.test.player"] == "speakers")

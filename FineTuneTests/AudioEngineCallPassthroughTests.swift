@@ -46,6 +46,10 @@ private func makeFixture(activeApp: AudioApp) -> Fixture {
     let tempDir = FileManager.default.temporaryDirectory
         .appendingPathComponent(UUID().uuidString)
     let settings = SettingsManager(directory: tempDir)
+    var callSettings = settings.appSettings
+    callSettings.callPassthroughEnabled = true
+    callSettings.keepVolumeDuringCalls = true
+    settings.updateAppSettings(callSettings)
 
     let deviceMonitor = MockAudioDeviceMonitor()
     let device = AudioDevice(

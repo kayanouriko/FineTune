@@ -289,6 +289,9 @@ private final class ReconnectFixture {
         engine.setDefaultOutputDevice(builtIn.id)
         volumeMonitor.setDefaultCalls.removeAll()
         engine.applyPersistedSettings()
+        // #506 now prewarms idle clients only on software outputs; these tests use
+        // a hardware built-in route, so create Chrome's initial tap explicitly.
+        engine.setDevice(for: chrome, deviceUID: builtIn.uid)
     }
 
     private let tapStore: TapStore
