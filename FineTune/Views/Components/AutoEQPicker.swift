@@ -66,7 +66,7 @@ struct AutoEQPicker: View {
             }
         } label: {
             Image(systemName: "wand.and.sparkles")
-                .font(.system(size: 16))
+                .font(.system(size: 12))
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(iconColor)
                 .frame(

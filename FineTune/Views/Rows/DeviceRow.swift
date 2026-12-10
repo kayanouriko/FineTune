@@ -264,8 +264,10 @@ struct DeviceRow: View {
                 if let onFXToggle {
                     Button("FX", action: onFXToggle)
                         .buttonStyle(.plain)
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(isFXExpanded || !deviceAUEffectChain.isEmpty ? DesignTokens.Colors.accentPrimary : DesignTokens.Colors.interactiveDefault)
+                        .frame(minWidth: 16, minHeight: 16)
+                        .contentShape(Rectangle())
                         .help(isFXExpanded ? "Close Audio Unit effects" : "Audio Unit effects")
                 }
             }
