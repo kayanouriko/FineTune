@@ -1,7 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "": {},
+    "": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ""
+          }
+        }
+      }
+    },
+    "·": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        }
+      }
+    },
     "\"%@\" disconnected. %lld app(s) switched to %@": {
       "localizations": {
         "en": {
@@ -34,7 +53,16 @@
         }
       }
     },
-    "%": {},
+    "%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%"
+          }
+        }
+      }
+    },
     "%@ (off)": {
       "localizations": {
         "zh-Hans": {
@@ -117,7 +145,16 @@
         }
       }
     },
-    "%lld": {},
+    "%lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
     "%lld app(s) switched to \"%@\"": {
       "localizations": {
         "en": {
@@ -174,7 +211,6 @@
         }
       }
     },
-    "%lld%%": {},
     "%lld-bit PCM": {
       "localizations": {
         "zh-Hans": {
@@ -185,15 +221,26 @@
         }
       }
     },
-    "0%": {},
-    "100%": {},
-    "1x": {},
-    "25%": {},
-    "2x": {},
-    "3x": {},
-    "4x": {},
-    "50%": {},
-    "75%": {},
+    "%lld%%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "⌘Q": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Q"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "zh-Hans": {
@@ -225,11 +272,22 @@
       }
     },
     "Active Applications": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "活跃的 App"
+          }
+        }
+      }
+    },
+    "Add Effect": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加效果"
           }
         }
       }
@@ -255,6 +313,7 @@
       }
     },
     "AirPods Pro": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -344,6 +403,16 @@
         }
       }
     },
+    "Audio capture access required": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要音频采集权限"
+          }
+        }
+      }
+    },
     "Audio Device Disconnected": {
       "localizations": {
         "zh-Hans": {
@@ -364,12 +433,12 @@
         }
       }
     },
-    "Audio capture access required": {
+    "Audio Unit effects": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要音频采集权限"
+            "value": "Audio Unit 效果"
           }
         }
       }
@@ -405,6 +474,7 @@
       }
     },
     "Automatic updates": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -444,6 +514,26 @@
         }
       }
     },
+    "Bluetooth Audio Quality": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙音频质量"
+          }
+        }
+      }
+    },
+    "Bluetooth input guard is on — turn it off in Audio settings to change the input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙输入守卫已开启——如需更改输入，请在音频设置中关闭它"
+          }
+        }
+      }
+    },
     "Bluetooth LE": {
       "localizations": {
         "zh-Hans": {
@@ -470,6 +560,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "内建"
+          }
+        }
+      }
+    },
+    "Bypassed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已旁路"
+          }
+        }
+      }
+    },
+    "Call apps must also use the built-in mic. This guard never records audio and cannot stop an app from opening the Bluetooth mic, so it does not fully disable HFP/SCO. Turn it off to use FineTune's regular input-lock rules.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通话 App 也必须使用内置麦克风。此守卫不会录音，也无法阻止 App 打开蓝牙麦克风，因此不能完全禁用 HFP/SCO。关闭它即可使用 FineTune 的常规输入锁定规则。"
           }
         }
       }
@@ -524,22 +634,24 @@
         }
       }
     },
-    "Check Now": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "立即检查"
-          }
-        }
-      }
-    },
     "Check for new versions automatically": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "自动检查新版本"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "extractionState": "stale",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即检查"
           }
         }
       }
@@ -584,6 +696,26 @@
         }
       }
     },
+    "Click to open Audio Unit interface": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击打开 Audio Unit 界面"
+          }
+        }
+      }
+    },
+    "Close Audio Unit effects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭 Audio Unit 效果"
+          }
+        }
+      }
+    },
     "Close AutoEQ": {
       "localizations": {
         "zh-Hans": {
@@ -594,22 +726,22 @@
         }
       }
     },
-    "Close Equalizer": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭均衡器"
-          }
-        }
-      }
-    },
     "Close device inspector": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "关闭设备检查器"
+          }
+        }
+      }
+    },
+    "Close Equalizer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭均衡器"
           }
         }
       }
@@ -728,6 +860,16 @@
         }
       }
     },
+    "Control monitor speaker volume over HDMI/DisplayPort. Disable if an external display goes dark when FineTune launches.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 HDMI/DisplayPort 控制显示器扬声器音量。如果外接显示器在 FineTune 启动时黑屏，请关闭此选项。"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "zh-Hans": {
@@ -798,7 +940,18 @@
         }
       }
     },
+    "Create a new app group": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建 App 分组"
+          }
+        }
+      }
+    },
     "Current: %@": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -818,26 +971,6 @@
         }
       }
     },
-    "DDC": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DDC"
-          }
-        }
-      }
-    },
-    "DEFAULT": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认"
-          }
-        }
-      }
-    },
     "Dark": {
       "localizations": {
         "zh-Hans": {
@@ -849,6 +982,7 @@
       }
     },
     "Dark frosted glass background": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -864,6 +998,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "数据"
+          }
+        }
+      }
+    },
+    "DDC": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DDC"
           }
         }
       }
@@ -888,12 +1032,32 @@
         }
       }
     },
+    "DEFAULT": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
+          }
+        }
+      }
+    },
     "Default Audio Device Changed": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "默认音频设备已更改"
+          }
+        }
+      }
+    },
+    "Default device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认设备"
           }
         }
       }
@@ -908,6 +1072,22 @@
         }
       }
     },
+    "Default output: %@. Default input: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Default output: %1$@. Default input: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认输出：%@。默认输入：%@"
+          }
+        }
+      }
+    },
     "Default Volume": {
       "localizations": {
         "zh-Hans": {
@@ -918,12 +1098,12 @@
         }
       }
     },
-    "Default device": {
+    "Delete group": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "默认设备"
+            "value": "删除分组"
           }
         }
       }
@@ -1018,6 +1198,16 @@
         }
       }
     },
+    "Drag apps onto a group below": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 App 拖到下方分组"
+          }
+        }
+      }
+    },
     "Drag or type a number to set priority": {
       "localizations": {
         "zh-Hans": {
@@ -1028,32 +1218,22 @@
         }
       }
     },
-    "EQ": {
+    "Drop apps here": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "EQ"
+            "value": "将 App 拖到这里"
           }
         }
       }
     },
-    "EQ Card - Lifted": {
+    "Drop apps here to add them to this group": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "浮起的 EQ 卡片"
-          }
-        }
-      }
-    },
-    "EQ Panel Content": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EQ 面板内容"
+            "value": "将 App 拖到这里加入分组"
           }
         }
       }
@@ -1074,6 +1254,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "编辑音量百分比"
+          }
+        }
+      }
+    },
+    "Effects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "效果"
           }
         }
       }
@@ -1108,6 +1298,38 @@
         }
       }
     },
+    "EQ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EQ"
+          }
+        }
+      }
+    },
+    "EQ Card - Lifted": {
+      "extractionState": "stale",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浮起的 EQ 卡片"
+          }
+        }
+      }
+    },
+    "EQ Panel Content": {
+      "extractionState": "stale",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EQ 面板内容"
+          }
+        }
+      }
+    },
     "Equalizer": {
       "localizations": {
         "zh-Hans": {
@@ -1129,6 +1351,7 @@
       }
     },
     "Expanded Content": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1149,6 +1372,7 @@
       }
     },
     "External Display": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1168,12 +1392,12 @@
         }
       }
     },
-    "FAVORITES": {
+    "Failed to load — plugin may be missing or incompatible": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "收藏"
+            "value": "加载失败——插件可能缺失或不兼容"
           }
         }
       }
@@ -1184,6 +1408,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法载入 %@"
+          }
+        }
+      }
+    },
+    "FAVORITES": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
           }
         }
       }
@@ -1204,16 +1438,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "FineTune"
-          }
-        }
-      }
-    },
-    "FineTune Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FineTune 设置"
           }
         }
       }
@@ -1248,6 +1472,16 @@
         }
       }
     },
+    "FineTune Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FineTune 设置"
+          }
+        }
+      }
+    },
     "Flat": {
       "localizations": {
         "zh-Hans": {
@@ -1259,6 +1493,7 @@
       }
     },
     "Following default: %@": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1284,6 +1519,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "格式"
+          }
+        }
+      }
+    },
+    "FX": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FX"
           }
         }
       }
@@ -1328,22 +1573,22 @@
         }
       }
     },
-    "HDMI": {
+    "Group name": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "HDMI"
+            "value": "分组名称"
           }
         }
       }
     },
-    "HUD Style": {
+    "Groups": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "HUD 样式"
+            "value": "分组"
           }
         }
       }
@@ -1354,6 +1599,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "硬件"
+          }
+        }
+      }
+    },
+    "HDMI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HDMI"
           }
         }
       }
@@ -1375,12 +1630,32 @@
         }
       }
     },
+    "Headphones as output only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅将耳机作为输出"
+          }
+        }
+      }
+    },
     "Hide from main view": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "从主视图中隐藏"
+          }
+        }
+      }
+    },
+    "Hide members": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏成员"
           }
         }
       }
@@ -1435,6 +1710,16 @@
         }
       }
     },
+    "HUD Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUD 样式"
+          }
+        }
+      }
+    },
     "Hz": {
       "localizations": {
         "zh-Hans": {
@@ -1451,6 +1736,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "图标样式"
+          }
+        }
+      }
+    },
+    "Idle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空闲"
           }
         }
       }
@@ -1475,22 +1770,22 @@
         }
       }
     },
-    "Import ParametricEQ.txt...": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入 ParametricEQ.txt…"
-          }
-        }
-      }
-    },
     "Import custom profile": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "导入自定义配置"
+          }
+        }
+      }
+    },
+    "Import ParametricEQ.txt...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 ParametricEQ.txt…"
           }
         }
       }
@@ -1561,6 +1856,16 @@
         }
       }
     },
+    "Keep Volume During Calls": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通话期间保持音量"
+          }
+        }
+      }
+    },
     "Language": {
       "localizations": {
         "zh-Hans": {
@@ -1582,6 +1887,7 @@
       }
     },
     "Last checked": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1617,6 +1923,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录时打开"
+          }
+        }
+      }
+    },
+    "Leave apps untouched while they use the microphone — fixes quiet call audio and echo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦克风被占用时不处理相关 App——修复通话声音小和回声"
           }
         }
       }
@@ -1702,6 +2018,7 @@
       }
     },
     "MacBook Pro Speakers": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -1799,11 +2116,22 @@
       }
     },
     "Mode: %@": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "模式：%@"
+          }
+        }
+      }
+    },
+    "Monitor Volume Control (DDC)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示器音量控制（DDC）"
           }
         }
       }
@@ -1908,22 +2236,12 @@
         }
       }
     },
-    "No Input": {
+    "New Group": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无输入设备"
-          }
-        }
-      }
-    },
-    "No Output": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无输出设备"
+            "value": "新建分组"
           }
         }
       }
@@ -1934,6 +2252,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有正在播放音频的 App"
+          }
+        }
+      }
+    },
+    "No Audio Units found": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到 Audio Unit"
           }
         }
       }
@@ -1958,12 +2286,32 @@
         }
       }
     },
+    "No Input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无输入设备"
+          }
+        }
+      }
+    },
     "No matching icons": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "没有匹配的图标"
+          }
+        }
+      }
+    },
+    "No Output": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无输出设备"
           }
         }
       }
@@ -2018,22 +2366,22 @@
         }
       }
     },
-    "OUTPUT DEVICES": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输出设备"
-          }
-        }
-      }
-    },
     "Off": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
+          }
+        }
+      }
+    },
+    "Off, follows macOS": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭，跟随 macOS"
           }
         }
       }
@@ -2048,6 +2396,16 @@
         }
       }
     },
+    "On, FineTune device order": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启，使用 FineTune 设备顺序"
+          }
+        }
+      }
+    },
     "Open %@": {
       "localizations": {
         "zh-Hans": {
@@ -2058,12 +2416,12 @@
         }
       }
     },
-    "Open System Settings": {
+    "Open Custom Interface": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开系统设置"
+            "value": "打开自定义界面"
           }
         }
       }
@@ -2074,6 +2432,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开设备检查器"
+          }
+        }
+      }
+    },
+    "Open Generic Interface": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开通用界面"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开系统设置"
           }
         }
       }
@@ -2108,6 +2486,26 @@
         }
       }
     },
+    "Output device not connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出设备未连接"
+          }
+        }
+      }
+    },
+    "Output Device Priority": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出设备优先级"
+          }
+        }
+      }
+    },
     "Output Devices": {
       "localizations": {
         "zh-Hans": {
@@ -2118,12 +2516,33 @@
         }
       }
     },
-    "Output device not connected": {
+    "OUTPUT DEVICES": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输出设备未连接"
+            "value": "输出设备"
+          }
+        }
+      }
+    },
+    "Output priority is off: follow macOS. Click to use FineTune's device order.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出优先级已关闭：跟随 macOS。点击使用 FineTune 的设备顺序。"
+          }
+        }
+      }
+    },
+    "Output priority is on: use FineTune's device order. Click to follow macOS.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出优先级已开启：使用 FineTune 的设备顺序。点击跟随 macOS。"
           }
         }
       }
@@ -2148,12 +2567,33 @@
         }
       }
     },
+    "Pins the default input to the built-in microphone so Bluetooth stays on the high-quality A2DP link": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将默认输入固定为内置麦克风，让蓝牙保持高质量 A2DP 连接"
+          }
+        }
+      }
+    },
     "Playing": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "播放中"
+          }
+        }
+      }
+    },
+    "Plugin failed to load": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插件加载失败"
           }
         }
       }
@@ -2229,6 +2669,7 @@
       }
     },
     "Primary": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2338,12 +2779,32 @@
         }
       }
     },
+    "Remove effect": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除效果"
+          }
+        }
+      }
+    },
     "Remove from favorites": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "从收藏中移除"
+          }
+        }
+      }
+    },
+    "Remove from group": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从分组移除"
           }
         }
       }
@@ -2374,6 +2835,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新排序设备"
+          }
+        }
+      }
+    },
+    "Reorder effect": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新排序效果"
           }
         }
       }
@@ -2449,6 +2920,7 @@
       }
     },
     "Sample content goes here": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2508,6 +2980,16 @@
         }
       }
     },
+    "Search Audio Units…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索 Audio Unit…"
+          }
+        }
+      }
+    },
     "Search headphones": {
       "localizations": {
         "zh-Hans": {
@@ -2549,6 +3031,7 @@
       }
     },
     "Secondary": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2559,6 +3042,7 @@
       }
     },
     "Secondary information": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2598,7 +3082,18 @@
         }
       }
     },
+    "Select input device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择输入设备"
+          }
+        }
+      }
+    },
     "Selected": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2609,6 +3104,7 @@
       }
     },
     "Selected: %@": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2619,6 +3115,7 @@
       }
     },
     "Selected: %lld devices": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2658,12 +3155,32 @@
         }
       }
     },
+    "Show FineTune's volume indicator for media keys and volume hotkeys": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用媒体键和音量快捷键时显示 FineTune 音量指示"
+          }
+        }
+      }
+    },
     "Show in main view": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "在主视图中显示"
+          }
+        }
+      }
+    },
+    "Show members": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示成员"
           }
         }
       }
@@ -2714,6 +3231,16 @@
         }
       }
     },
+    "Skip Apps on Calls": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通话时跳过 App"
+          }
+        }
+      }
+    },
     "Small Speakers": {
       "localizations": {
         "zh-Hans": {
@@ -2745,6 +3272,7 @@
       }
     },
     "Software Updates": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2812,6 +3340,7 @@
       }
     },
     "Spotify": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2827,6 +3356,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录时打开 FineTune"
+          }
+        }
+      }
+    },
+    "Stop FaceTime and other calls from turning apps down": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阻止 FaceTime 等通话应用压低其他 App 的音量"
           }
         }
       }
@@ -2932,6 +3471,7 @@
       }
     },
     "Tertiary": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2942,6 +3482,7 @@
       }
     },
     "Test Component": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -2977,6 +3518,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "This plugin may have caused a crash": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此插件可能导致崩溃"
           }
         }
       }
@@ -3037,16 +3588,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入以搜索耳机"
-          }
-        }
-      }
-    },
-    "USB": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "USB"
           }
         }
       }
@@ -3112,6 +3653,7 @@
       }
     },
     "Unselected": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -3139,11 +3681,22 @@
       }
     },
     "Updates": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "更新"
+          }
+        }
+      }
+    },
+    "USB": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USB"
           }
         }
       }
@@ -3154,6 +3707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 F11/F12（或音量键）控制 FineTune"
+          }
+        }
+      }
+    },
+    "Use FineTune's device order; when off, follow macOS": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 FineTune 的设备顺序；关闭时跟随 macOS"
           }
         }
       }
@@ -3178,23 +3741,8 @@
         }
       }
     },
-    "Version %@ (%@)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Version %1$@ (%2$@)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "版本 %1$@（%2$@）"
-          }
-        }
-      }
-    },
     "Version %@ · %@": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -3211,11 +3759,28 @@
       }
     },
     "Version %@ · Never checked": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "版本 %@ · 从未检查"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Version %1$@ (%2$@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %1$@（%2$@）"
           }
         }
       }
@@ -3260,16 +3825,6 @@
         }
       }
     },
-    "Volume Step": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音量步长"
-          }
-        }
-      }
-    },
     "Volume boost %@": {
       "localizations": {
         "zh-Hans": {
@@ -3300,7 +3855,28 @@
         }
       }
     },
+    "Volume HUD": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量 HUD"
+          }
+        }
+      }
+    },
+    "Volume Step": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量步长"
+          }
+        }
+      }
+    },
     "Volume:": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -3331,6 +3907,7 @@
       }
     },
     "Zoom": {
+      "extractionState": "stale",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -3340,14 +3917,112 @@
         }
       }
     },
-    "·": {},
-    "⌘Q": {},
     "简体中文": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "简体中文"
+          }
+        }
+      }
+    },
+    "Waiting for audio devices": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待音频设备"
+          }
+        }
+      }
+    },
+    "Off — normal input selection restored": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭——已恢复常规输入选择"
+          }
+        }
+      }
+    },
+    "Protection unavailable: no built-in microphone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保护不可用：没有内置麦克风"
+          }
+        }
+      }
+    },
+    "Could not switch to the built-in mic; check Sound settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法切换到内置麦克风；请检查“声音”设置"
+          }
+        }
+      }
+    },
+    "Input contention detected — waiting for devices to settle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到输入争用——正在等待设备稳定"
+          }
+        }
+      }
+    },
+    "Another app keeps claiming the input. Select the built-in mic in that app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一个 App 一直在占用输入。请在该 App 中选择内置麦克风。"
+          }
+        }
+      }
+    },
+    "Default input: %@ (pinned)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认输入：%@（已固定）"
+          }
+        }
+      }
+    },
+    "Requested switch to %@; waiting for confirmation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已请求切换到 %@；正在等待确认"
+          }
+        }
+      }
+    },
+    "Bluetooth output dropped to %lld Hz — likely call mode. Select the built-in mic in your call app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙输出已降至 %lld Hz——可能进入了通话模式。请在通话 App 中选择内置麦克风。"
+          }
+        }
+      }
+    },
+    "%@ appears to be in call mode. Select the built-in mic in your call app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 似乎处于通话模式。请在通话 App 中选择内置麦克风。"
           }
         }
       }

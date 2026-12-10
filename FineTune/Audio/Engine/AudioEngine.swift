@@ -2874,7 +2874,7 @@ final class AudioEngine {
            settingsManager.appSettings.bluetoothInputProtection {
             let rate = (try? device.id.readNominalSampleRate()) ?? 0
             bluetoothCallModeWarning = BluetoothInputGuardPolicy.suggestsCallMode(sampleRate: rate)
-                ? "Bluetooth output dropped to \(Int(rate)) Hz — likely call mode. Select the built-in mic in your call app."
+                ? String(localized: "Bluetooth output dropped to \(Int(rate)) Hz — likely call mode. Select the built-in mic in your call app.")
                 : nil
             enforceBluetoothInputProtection()
         }
@@ -2894,7 +2894,7 @@ final class AudioEngine {
 
     // MARK: - Bluetooth input protection
 
-    private(set) var bluetoothProtectionStatus = "Waiting for audio devices"
+    private(set) var bluetoothProtectionStatus = String(localized: "Waiting for audio devices")
     private(set) var bluetoothCallModeWarning: String?
     @ObservationIgnored private var bluetoothGuardLastWrite = Date.distantPast
     @ObservationIgnored private var bluetoothWakeObserver: NSObjectProtocol?
@@ -2925,7 +2925,7 @@ final class AudioEngine {
         bluetoothGuardRetry = nil
         bluetoothCallModeWarning = nil
         if enabled { enforceBluetoothInputProtection() }
-        else { bluetoothProtectionStatus = "Off — normal input selection restored" }
+        else { bluetoothProtectionStatus = String(localized: "Off — normal input selection restored") }
     }
 
     /// Uses existing hardware notifications. One delayed retry prevents a feedback loop.
@@ -2937,7 +2937,7 @@ final class AudioEngine {
                 && BluetoothInputGuardPolicy.suggestsCallMode(sampleRate: (try? $0.id.readNominalSampleRate()) ?? 0)
         }
         bluetoothCallModeWarning = lowRateOutput.map {
-            "\($0.name) appears to be in call mode. Select the built-in mic in your call app."
+            String(localized: "\($0.name) appears to be in call mode. Select the built-in mic in your call app.")
         }
         let candidates = deviceMonitor.inputDevices.map {
             BluetoothInputGuardPolicy.Candidate(uid: $0.uid,
@@ -2946,15 +2946,15 @@ final class AudioEngine {
         }
         guard let uid = BluetoothInputGuardPolicy.target(in: candidates),
               let target = deviceMonitor.inputDevice(for: uid) else {
-            bluetoothProtectionStatus = "Protection unavailable: no built-in microphone"
+            bluetoothProtectionStatus = String(localized: "Protection unavailable: no built-in microphone")
             return true
         }
         guard deviceVolumeMonitor.defaultInputDeviceUID != uid else {
-            bluetoothProtectionStatus = "Default input: \(target.name) (pinned)"
+            bluetoothProtectionStatus = String(localized: "Default input: \(target.name) (pinned)")
             return true
         }
         guard Date().timeIntervalSince(bluetoothGuardLastWrite) >= 1 else {
-            bluetoothProtectionStatus = "Input contention detected — waiting for devices to settle"
+            bluetoothProtectionStatus = String(localized: "Input contention detected — waiting for devices to settle")
             if bluetoothGuardRetry == nil {
                 bluetoothGuardRetry = Task { @MainActor [weak self] in
                     try? await Task.sleep(for: .seconds(1))
@@ -2970,16 +2970,16 @@ final class AudioEngine {
             bluetoothGuardAttempts = 0
         }
         guard bluetoothGuardAttempts < 4 else {
-            bluetoothProtectionStatus = "Another app keeps claiming the input. Select the built-in mic in that app."
+            bluetoothProtectionStatus = String(localized: "Another app keeps claiming the input. Select the built-in mic in that app.")
             return true
         }
         bluetoothGuardAttempts += 1
         bluetoothGuardLastWrite = Date()
         if deviceVolumeMonitor.setDefaultInputDevice(target.id) {
             inputEchoTracker.increment(uid)
-            bluetoothProtectionStatus = "Requested switch to \(target.name); waiting for confirmation"
+            bluetoothProtectionStatus = String(localized: "Requested switch to \(target.name); waiting for confirmation")
         } else {
-            bluetoothProtectionStatus = "Could not switch to the built-in mic; check Sound settings"
+            bluetoothProtectionStatus = String(localized: "Could not switch to the built-in mic; check Sound settings")
         }
         return true
     }
