@@ -466,8 +466,7 @@ final class AudioEngine {
     /// clients still wait for playback, and the UI still lists streaming apps.
     private var tapEligibleApps: [AudioApp] {
         processMonitor.activeApps.filter { app in
-            if app.processObjectIDs.isEmpty
-                || app.processObjectIDs.contains(where: { $0.readProcessIsRunning() }) {
+            if app.processObjectIDs.contains(where: { $0.readProcessIsRunning() }) {
                 return true
             }
 
