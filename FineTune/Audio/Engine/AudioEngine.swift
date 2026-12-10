@@ -1186,6 +1186,9 @@ final class AudioEngine {
             setSelectedDeviceUIDs(for: app, to: Set(group.selectedDeviceUIDs))
         } else {
             setDevice(for: app, deviceUID: group.deviceUID)
+        }
+    }
+
     // MARK: - Audio Unit effect chains
 
     func toggleAUPluginFavorite(_ pluginID: String) {
